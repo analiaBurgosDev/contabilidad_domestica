@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Finanzas 💰</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>💸 Control de Finanzas</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="ingresos">Ingresos</button>
+      <button class="tab-btn" data-tab="gastos">Gastos diarios</button>
+      <button class="tab-btn" data-tab="resumen">Resumen</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 🟢 INGRESOS Y PRODUCCIÓN -->
+    <section id="ingresos" class="tab active">
+      <h2>💰 Ingresos, Producción y Diezmo</h2>
+      <form id="formIngresos">
+        <input type="date" id="fechaIngreso" required />
+        <input type="text" id="conceptoIngreso" placeholder="Concepto" required />
+        <input type="number" id="montoIngreso" placeholder="Monto" required />
+        <select id="tipoIngreso">
+          <option value="ingreso">Ingreso</option>
+          <option value="gasto_produccion">Gasto Producción</option>
+          <option value="diezmo">Diezmo</option>
+        </select>
+        <button type="submit">➕ Agregar</button>
+      </form>
+      <ul id="listaIngresos"></ul>
+    </section>
+
+    <!-- 🔵 GASTOS DIARIOS -->
+    <section id="gastos" class="tab">
+      <h2>🧾 Gastos Diarios</h2>
+      <form id="formGastos">
+        <input type="date" id="fechaGasto" required />
+        <input type="text" id="conceptoGasto" placeholder="Concepto" required />
+        <input type="number" id="montoGasto" placeholder="Monto" required />
+        <select id="categoriaGasto">
+          <option value="alimentos">Alimentos</option>
+          <option value="varios">Varios</option>
+          <option value="cuentas">Cuentas</option>
+        </select>
+        <button type="submit">➕ Agregar</button>
+      </form>
+      <ul id="listaGastos"></ul>
+    </section>
+
+    <!-- 🟣 RESUMEN -->
+    <section id="resumen" class="tab">
+      <h2>📊 Resumen del Mes</h2>
+      <div id="resumenDatos"></div>
+      <button id="cerrarMes">📅 Cerrar mes</button>
+      <div id="historial"></div>
+    </section>
+  </main>
+</body>
+</html>
